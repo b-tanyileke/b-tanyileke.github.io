@@ -107,9 +107,10 @@ const stack = [
       <!-- About Section -->
       <section class="animate">
         <article>
-          <p>I am an <b><i>AI / Machine Learning Engineer</i></b> passionate about building intelligent systems that solve real-world problems.</p>
-          <p>My work focuses on computer vision, retrieval-augmented generation, machine learning pipelines, and deploying end-to-end AI applications.</p>
-          <p>I enjoy learning through building, experimenting with new technologies, and sharing knowledge with others.</p>
+          <p>I am an <b><i>AI / Machine Learning Engineer</i></b> passionate about designing intelligent systems that solve real problems.</p>
+          <p>My work focuses on building practical AI applications—from retrieval-augmented generation and conversational agents to computer vision, forecasting, and production-ready machine learning pipelines.</p>
+          <p>Whether I'm experimenting with new models, building APIs, or deploying applications, I value writing clean, maintainable solutions that are both reliable and easy to understand.</p>
+          <p>I'm driven by curiosity and continuous learning. Many of my projects begin with a question—"Can I build this?"—and become opportunities to explore new technologies, strengthen engineering fundamentals, and create meaningful software.</p>
           <p>Now</p>
           <p>I currently work as a Teaching Assistant for a Data Analytics Course at the University of Houston-Downtown, while looking to complete my Masters and transition into AI/ML related roles.</p>
         </article> 
@@ -128,13 +129,19 @@ const stack = [
               </span>
             </a>
           </div>
-          <ul class="space-y-4">
-            {posts.map((post) => (
-              <li>
-                <ArrowCard entry={post} />
-              </li>
-            ))}
-          </ul>
+          {posts.length > 0 ? (
+            <ul class="space-y-4">
+              {posts.map((post) => (
+                <li>
+                  <ArrowCard entry={post} />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="opacity-70 italic">
+              Technical articles are coming soon.
+            </p>
+          )}
         </div>
       </section>
 
