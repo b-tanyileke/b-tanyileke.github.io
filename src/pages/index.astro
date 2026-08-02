@@ -14,7 +14,13 @@ const posts = (await getCollection("blog"))
 
 const projects = (await getCollection("projects"))
   .filter(project => !project.data.draft)
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .sort((a, b) => {
+    const orderA = a.data.order ?? Number.MAX_SAFE_INTEGER
+    const orderB = b.data.order ?? Number.MAX_SAFE_INTEGER
+
+    if (orderA !== orderB) return orderA - orderB
+    return b.data.date.getTime() - a.data.date.getTime()
+  })
   .slice(0,3)
 
 const stack = [
