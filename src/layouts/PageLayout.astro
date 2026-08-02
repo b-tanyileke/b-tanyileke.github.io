@@ -20,5 +20,128 @@ import { SITE } from "@consts"
       <slot />
     </main>
     <Footer />
+    <script>
+      import mermaid from "mermaid"
+
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: "loose",
+        theme: "default",
+        themeVariables: {
+          background: "transparent",
+          primaryColor: "#f5f5f5",
+          primaryTextColor: "#111111",
+          primaryBorderColor: "#111111",
+          lineColor: "#6b7280",
+          secondaryColor: "#f3f4f6",
+          tertiaryColor: "#ffffff",
+          fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+        },
+      })
+
+      const renderMermaidBlocks = async () => {
+        const blocks = document.querySelectorAll("pre[data-language='mermaid'], pre.language-mermaid")
+
+        for (const pre of Array.from(blocks)) {
+          const htmlPre = pre as HTMLPreElement
+          if (htmlPre.dataset.mermaidRendered === "true") continue
+
+          const codeBlock = htmlPre.querySelector("code")
+          const source = codeBlock?.textContent?.trim() || ""
+          if (!source) continue
+
+          htmlPre.dataset.mermaidRendered = "true"
+
+          const wrapper = document.createElement("div")
+          wrapper.className = "my-6 overflow-x-auto rounded-lg border border-black/10 p-4 dark:border-white/10"
+
+          const container = document.createElement("div")
+          container.className = "mermaid min-h-[200px]"
+          container.textContent = source
+          wrapper.appendChild(container)
+          htmlPre.replaceWith(wrapper)
+
+          try {
+            await mermaid.run({ nodes: [container] })
+
+            const svg = container.querySelector("svg")
+            if (svg) {
+              svg.style.maxWidth = "none"
+              svg.style.width = "100%"
+              svg.setAttribute("preserveAspectRatio", "xMinYMin meet")
+              svg.removeAttribute("height")
+
+              // Add some CSS overrides
+              const style = document.createElement("style")
+              style.textContent = `
+                .mermaid .node rect { stroke-width: 1.5px; rx: 6px; }
+                .mermaid svg { overflow: visible; }
+                .mermaid svg text { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; fill: var(--mermaid-text, #111); }
+                .mermaid svg tspan { white-space: pre-wrap; }
+              `
+              wrapper.appendChild(style)
+              // Wait for fonts to be ready before measuring so measurements are consistent across browsers
+              try {
+                await document.fonts.ready
+              } catch (e) {
+                /* ignore if fonts API not supported */
+              }
+
+              // If any text overflows its rect, reduce font-size until it fits
+              try {
+                const nodes = svg.querySelectorAll("g.node")
+
+                // First, expand rect sizes slightly to give more breathing room
+                for (const node of Array.from(nodes)) {
+                  const rect = node.querySelector("rect")
+                  if (!rect) continue
+                  try {
+                    const bbox = rect.getBBox()
+                    const extraW = bbox.width * 0.12
+                    const extraH = bbox.height * 0.08
+                    rect.setAttribute("width", String(bbox.width + extraW))
+                    rect.setAttribute("height", String(bbox.height + extraH))
+                    const x = parseFloat(rect.getAttribute("x") || String(bbox.x))
+                    const y = parseFloat(rect.getAttribute("y") || String(bbox.y))
+                    rect.setAttribute("x", String(x - extraW / 2))
+                    rect.setAttribute("y", String(y - extraH / 2))
+                  } catch (e) {
+                    // ignore
+                  }
+                }
+
+                // Then adjust font size if still overflowing
+                for (const node of Array.from(nodes)) {
+                  const rect = node.querySelector("rect")
+                  const text = node.querySelector("text")
+                  if (!rect || !text) continue
+                  const pad = 28
+                  const rectW = rect.getBBox().width
+                  let fs = parseInt(window.getComputedStyle(text).fontSize || "16") || 16
+                  let tb = text.getBBox()
+                  while (fs > 8 && tb.width > rectW - pad) {
+                    fs -= 1
+                    text.style.fontSize = fs + "px"
+                    tb = text.getBBox()
+                  }
+                }
+              } catch (e) {
+                // ignore measurement errors
+                console.warn('Mermaid text-fit warning', e)
+              }
+            }
+          } catch (error) {
+            console.error("Mermaid render failed", error)
+            container.innerHTML = '<p class="text-sm text-red-500">Unable to render Mermaid diagram.</p>'
+          }
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", renderMermaidBlocks)
+      } else {
+        renderMermaidBlocks()
+      }
+    </script>
   </body>
 </html>
