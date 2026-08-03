@@ -11,6 +11,7 @@ tags:
   - GitHub Actions
   - Python
   - Generative AI
+demoUrl: https://b-tanyileke.github.io/ai-insight-agent/
 repoUrl: https://github.com/b-tanyileke/ai-insight-agent
 ---
 
