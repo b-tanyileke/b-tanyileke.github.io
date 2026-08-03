@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="ogTitle ogDesc">
+  <title id="ogTitle">Tanyieleke Nkolaka | AI/ML engineer</title>
+  <desc id="ogDesc">A dark open graph banner for Tanyieleke Nkolaka, AI/ML engineer.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#060608"/>
+      <stop offset="0.52" stop-color="#111118"/>
+      <stop offset="1" stop-color="#1a1020"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="35%" r="60%">
+      <stop offset="0" stop-color="#ff4fd8" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#ff4fd8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="980" cy="130" r="210" fill="url(#glow)"/>
+  <circle cx="220" cy="500" r="220" fill="#ffffff" opacity="0.03"/>
+  <circle cx="1020" cy="520" r="260" fill="#ff4fd8" opacity="0.03"/>
+  <g transform="translate(86 88)">
+    <rect width="132" height="132" rx="34" fill="#0b0b10" stroke="#2a2a38" stroke-width="2"/>
+    <path d="M40 100c8-6 18-8 26-8s18 2 26 8" fill="none" stroke="#ff4fd8" stroke-width="4" stroke-linecap="round"/>
+    <text x="66" y="84" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="58" font-weight="800" letter-spacing="-4" fill="#f5f5f5">NK</text>
+  </g>
+  <text x="90" y="380" fill="#f5f5f5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="72" font-weight="800" letter-spacing="-1.5">
+    Tanyieleke Nkolaka
+  </text>
+  <text x="90" y="452" fill="#d1d5db" font-family="Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="34" font-weight="500" letter-spacing="0.2">
+    AI/ML engineer
+  </text>
+  <text x="90" y="506" fill="#9ca3af" font-family="Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="400">
+    Designing intelligent systems, ML pipelines, and practical AI applications.
+  </text>
+</svg>
