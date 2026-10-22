@@ -3,7 +3,7 @@ import type { Site, Page, Links, Socials } from "@types"
 // Global
 export const SITE: Site = {
   TITLE: "Tanyieleke Nkolaka",
-  DESCRIPTION: "AI / Machine Learning Engineer building intelligent systems with computer vision, retrieval-augmented generation, and production ML pipelines.",
+  DESCRIPTION: "AI / Machine Learning Engineer building intelligent systems with computer vision, retrieval-augmented generation, and production ML pipelines, with a foundation in data analysis and visualization.",
   AUTHOR: "Tanyieleke Nkolaka",
 }
 
@@ -22,7 +22,7 @@ export const BLOG: Page = {
 // Projects Page 
 export const PROJECTS: Page = {
   TITLE: "Projects",
-  DESCRIPTION: "Recent projects I have worked on.",
+  DESCRIPTION: "Projects in AI, machine learning, and data analytics.",
 }
 
 // Search Page
